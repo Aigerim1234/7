@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проверка телефона и ИИН</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { padding: 5px; margin: 5px 0; }
+    .result { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Проверка номера телефона России</h2>
+  <input type="text" id="ruPhone" placeholder="+7 999 123-45-67 или 8 (999) 123-45-67">
+  <button onclick="validateRUPhone()">Проверить телефон</button>
+  <div class="result" id="phoneResult"></div>
+
+  <h2>Проверка ИИН Кыргызстана</h2>
+  <input type="text" id="kgIIN" placeholder="14 цифр ИИН">
+  <button onclick="validateKGIIN()">Проверить ИИН</button>
+  <div class="result" id="iinResult"></div>
+
+  <script>
+    
+    function checkRUPhone(phone) {
+      const phoneRegex = /^(\+7|8)?[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$/;
+      return phoneRegex.test(phone);
+    }
+
+    
+    function checkKGIIN(iin) {
+      const iinRegex = /^\d{14}$/;
+      if (!iinRegex.test(iin)) return false;
+
+      const day = parseInt(iin.slice(0, 2));
+      const month = parseInt(iin.slice(2, 4));
+      const year = parseInt(iin.slice(4, 6));
+
+      if (month < 1 || month > 12) return false;
+      if (day < 1 || day > 31) return false;
+
+      return true;
+    }
+
+    function validateRUPhone() {
+      const phone = document.getElementById('ruPhone').value;
+      const result = checkRUPhone(phone) ? "Телефон корректен ✅" : "Телефон некорректен ❌";
+      document.getElementById('phoneResult').innerText = result;
+    }
+
+   
+    function validateKGIIN() {
+      const iin = document.getElementById('kgIIN').value;
+      const result = checkKGIIN(iin) ? "ИИН корректен ✅" : "ИИН некорректен ❌";
+      document.getElementById('iinResult').innerText = result;
+    }
+  </script>
+
+</body>
+</html>
